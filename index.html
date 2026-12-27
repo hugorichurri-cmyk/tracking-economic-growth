@@ -180,6 +180,43 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .daily-theme {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .daily-theme h3 {
+      font-size: 0.95rem;
+      margin: 5px 0;
+    }
+
+    .daily-theme p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .completed-themes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .completed-themes li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .completed-theme-date {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -976,6 +1013,32 @@
       <div class="card">
         <div class="card-header">
           <div>
+            <div class="card-title">Today's Economics &amp; Politics Theme</div>
+            <div class="card-subtitle" id="daily-theme-date"></div>
+          </div>
+          <span class="badge badge-blue">Daily learn</span>
+        </div>
+        <div class="daily-theme" aria-live="polite">
+          <h3 id="daily-theme-title"></h3>
+          <p id="daily-theme-description"></p>
+        </div>
+        <button type="button" class="btn btn-complete" id="complete-theme-btn">Mark Theme Complete</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Completed Themes</div>
+            <div class="card-subtitle">Your learning history, saved on this device</div>
+          </div>
+          <span class="badge badge-green" id="completed-theme-count">0</span>
+        </div>
+        <ul class="completed-themes" id="completed-theme-list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
             <div class="card-title">Monthly Checkpoint</div>
             <div class="card-subtitle">Note 5 things you can now explain</div>
           </div>
@@ -1030,6 +1093,39 @@
         'Institutions: IMF, WTO & Central Banks',
         'Inequality Measures',
         'Political Economy of Development'
+      ];
+
+      const DAILY_THEMES = [
+        { title: 'Supply and Demand', description: 'Learn how prices coordinate buyers and sellers. Think about how a sudden shortage changes prices and who is affected.' },
+        { title: 'Inflation and Purchasing Power', description: 'Explore why prices rise and how inflation changes what households can afford. What groups are most exposed to rising costs?' },
+        { title: 'Central Banks and Interest Rates', description: 'See how central banks use interest rates to influence borrowing, spending, and inflation. What trade-offs come with raising rates?' },
+        { title: 'Government Budgets and Public Debt', description: 'Compare government revenue, spending, deficits, and debt. When might borrowing support long-term growth?' },
+        { title: 'Taxes and Redistribution', description: 'Study how different taxes raise public revenue and affect incentives. How can tax choices change inequality?' },
+        { title: 'Unemployment and the Labor Market', description: 'Learn how labor supply, labor demand, and economic downturns affect jobs. Which policies can help workers find employment?' },
+        { title: 'International Trade and Comparative Advantage', description: 'Explore why countries trade and how specialization can raise total output. Who may gain or lose when trade expands?' },
+        { title: 'Exchange Rates and Currency', description: 'Understand how currency values affect imports, exports, travel, and debt. How might a weaker currency help some groups but hurt others?' },
+        { title: 'Economic Inequality', description: 'Compare income and wealth inequality and the ways each is measured. What can those measures reveal—and miss?' },
+        { title: 'Economic Growth and Productivity', description: 'Learn how productivity, skills, technology, and institutions contribute to growth. Does higher GDP always mean better living standards?' },
+        { title: 'Poverty and Economic Development', description: 'Examine how health, education, infrastructure, and institutions shape development. Which barriers can keep people in poverty?' },
+        { title: 'Public Goods and Collective Action', description: 'Study why markets may undersupply goods like clean air or street lighting. How can governments and communities respond?' },
+        { title: 'Market Failures and Externalities', description: 'Explore costs or benefits that fall on people outside a transaction, such as pollution. What makes a policy response effective?' },
+        { title: 'Democracy and Economic Policy', description: 'Consider how elections, public opinion, and institutions influence economic decisions. Why might policies favor short-term results?' },
+        { title: 'Political Institutions and Rule of Law', description: 'Learn how stable rules, courts, and accountable institutions affect investment and opportunity. What happens when rules are applied unevenly?' },
+        { title: 'Elections and Representation', description: 'Compare how electoral systems turn votes into political representation. How can the rules shape which interests get heard?' },
+        { title: 'Trade Policy: Tariffs and Quotas', description: 'Understand how trade barriers protect some producers while raising costs for others. Who benefits, and who pays?' },
+        { title: 'Climate Policy and the Green Transition', description: 'Explore the economic choices involved in reducing emissions. How can policy balance affordability, jobs, and climate goals?' },
+        { title: 'Housing Markets and Affordability', description: 'Study how land, construction, interest rates, and regulation affect housing costs. Which policies could improve affordability?' },
+        { title: 'Globalization and Supply Chains', description: 'Trace how goods move across countries and how disruptions spread. What are the trade-offs between efficiency and resilience?' },
+        { title: 'The Welfare State and Social Safety Nets', description: 'Learn how public benefits support people through unemployment, illness, or old age. How do countries balance coverage and cost?' },
+        { title: 'Migration and the Economy', description: 'Examine how migration affects workers, businesses, public services, and families. Why can impacts differ across places and groups?' },
+        { title: 'Economic Sanctions and International Politics', description: 'Explore how sanctions aim to change government behavior through economic pressure. What limits and unintended effects can they have?' },
+        { title: 'Natural Resources and Political Economy', description: 'Study how oil, minerals, and other resources can shape public revenue and political power. Why do some resource-rich countries struggle to diversify?' },
+        { title: 'Banking, Credit, and Financial Crises', description: 'Learn how banks connect savers and borrowers and how excessive risk can spread. What safeguards can reduce the chance of a crisis?' },
+        { title: 'Global Institutions: IMF and World Bank', description: 'Compare the roles of international financial institutions in lending and development. How can their decisions affect national policy?' },
+        { title: 'Industrial Policy and Strategic Sectors', description: 'Consider when governments support particular industries. What evidence would show whether that support is working?' },
+        { title: 'Economic Indicators: GDP and Beyond', description: 'Learn what GDP measures and why it is not a complete measure of well-being. What other indicators would you track?' },
+        { title: 'Political Polarization and Economic Choices', description: 'Explore how political divisions can affect budgets, regulation, and public trust. How might polarization make compromise harder?' },
+        { title: 'Development Aid and Effectiveness', description: 'Examine the goals and challenges of international aid. What helps ensure resources reach the people and projects they are meant to support?' }
       ];
 
       const REGIONS = [
@@ -1144,6 +1240,7 @@
           conceptIndex: 0,
           regionIndex: 0,
           logs: {},
+          completedThemes: {},
           progressChecks: {},
           monthlyNotes: '',
           bigPicNotes: ''
@@ -1158,6 +1255,7 @@
           const merged = { ...createDefaultState(), ...parsed };
           if (!merged.logs || typeof merged.logs !== 'object') merged.logs = {};
           if (!merged.checked || typeof merged.checked !== 'object') merged.checked = {};
+          if (!merged.completedThemes || typeof merged.completedThemes !== 'object') merged.completedThemes = {};
           if (!merged.progressChecks || typeof merged.progressChecks !== 'object') merged.progressChecks = {};
           if (merged.activeDate !== getTodayStr()) {
             merged.activeDate = getTodayStr();
@@ -1539,7 +1637,61 @@
       // =========================================
       // PROGRESS TAB
       // =========================================
+      function getDailyTheme(dateStr) {
+        const [year, month, day] = dateStr.split('-').map(Number);
+        const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+        return DAILY_THEMES[((dayNumber % DAILY_THEMES.length) + DAILY_THEMES.length) % DAILY_THEMES.length];
+      }
+
+      function renderDailyTheme() {
+        const today = getTodayStr();
+        const theme = getDailyTheme(today);
+        const isCompleted = !!state.completedThemes[today];
+        const date = new Date(`${today}T00:00:00`).toLocaleDateString(undefined, {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+
+        document.getElementById('daily-theme-date').textContent = date;
+        document.getElementById('daily-theme-title').textContent = theme.title;
+        document.getElementById('daily-theme-description').textContent = theme.description;
+
+        const button = document.getElementById('complete-theme-btn');
+        button.textContent = isCompleted ? '✓ Theme Completed' : 'Mark Theme Complete';
+        button.classList.toggle('done', isCompleted);
+        button.setAttribute('aria-pressed', String(isCompleted));
+
+        const completedEntries = Object.keys(state.completedThemes)
+          .filter(dateStr => state.completedThemes[dateStr])
+          .sort((a, b) => b.localeCompare(a));
+        const list = document.getElementById('completed-theme-list');
+        list.replaceChildren();
+        document.getElementById('completed-theme-count').textContent = String(completedEntries.length);
+
+        if (completedEntries.length === 0) {
+          const emptyItem = document.createElement('li');
+          emptyItem.textContent = 'No themes completed yet. Mark today’s theme complete when you’re done.';
+          emptyItem.style.color = 'var(--text-muted)';
+          list.appendChild(emptyItem);
+          return;
+        }
+
+        completedEntries.forEach(dateStr => {
+          const item = document.createElement('li');
+          const title = document.createElement('span');
+          const completedDate = document.createElement('span');
+          const completedTheme = getDailyTheme(dateStr);
+          title.textContent = `✓ ${completedTheme.title}`;
+          completedDate.textContent = new Date(`${dateStr}T00:00:00`).toLocaleDateString(undefined, {
+            month: 'short', day: 'numeric', year: 'numeric'
+          });
+          completedDate.className = 'completed-theme-date';
+          item.append(title, completedDate);
+          list.appendChild(item);
+        });
+      }
+
       function renderProgressTab() {
+        renderDailyTheme();
         renderChecklist('checklist-monthly', MONTHLY_ITEMS, state.progressChecks);
         renderChecklist('checklist-bigpic', BIGPIC_ITEMS, state.progressChecks);
         document.getElementById('monthly-notes-input').value = state.monthlyNotes || '';
@@ -1721,6 +1873,18 @@
       document.getElementById('bigpic-notes-input').addEventListener('input', (e) => {
         state.bigPicNotes = e.target.value;
         saveState();
+      });
+      document.getElementById('complete-theme-btn').addEventListener('click', () => {
+        const today = getTodayStr();
+        if (state.completedThemes[today]) {
+          delete state.completedThemes[today];
+          showToast('Theme marked incomplete.');
+        } else {
+          state.completedThemes[today] = true;
+          showToast('✓ Theme added to completed themes!');
+        }
+        saveState();
+        renderDailyTheme();
       });
       document.getElementById('reset-monthly-btn').addEventListener('click', () => {
         MONTHLY_ITEMS.forEach(i => delete state.progressChecks[i.id]);
